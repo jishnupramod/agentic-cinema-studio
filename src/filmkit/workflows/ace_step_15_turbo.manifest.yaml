@@ -1,0 +1,19 @@
+kind: audio
+title: ACE-Step 1.5 Turbo (music)
+workflow: ace_step_15_turbo.json
+slots:
+  tags: [["5", "tags"]]
+  lyrics: [["5", "lyrics"]]
+  seed: [["5", "seed"], ["8", "seed"]]
+  bpm: [["5", "bpm"]]
+  seconds: [["5", "duration"], ["7", "seconds"]]
+  keyscale: [["5", "keyscale"]]
+  filename_prefix: [["10", "filename_prefix"]]
+ref_nodes: []
+requires:
+  nodes: [UNETLoader, DualCLIPLoader, TextEncodeAceStepAudio1.5, EmptyAceStep1.5LatentAudio, ConditioningZeroOut, VAEDecodeAudio, SaveAudio]
+  models:
+    - {node: UNETLoader, input: unet_name, file: acestep_v1.5_turbo.safetensors, folder: diffusion_models, source: {repo: Comfy-Org/ace_step_1.5_ComfyUI_files, path: split_files/diffusion_models/acestep_v1.5_turbo.safetensors, bytes: 4787825604}}
+    - {node: DualCLIPLoader, input: clip_name1, file: qwen_0.6b_ace15.safetensors, folder: text_encoders, source: {repo: Comfy-Org/ace_step_1.5_ComfyUI_files, path: split_files/text_encoders/qwen_0.6b_ace15.safetensors, bytes: 1191588248}}
+    - {node: DualCLIPLoader, input: clip_name2, file: qwen_1.7b_ace15.safetensors, folder: text_encoders, source: {repo: Comfy-Org/ace_step_1.5_ComfyUI_files, path: split_files/text_encoders/qwen_1.7b_ace15.safetensors, bytes: 3708523360}}
+    - {node: VAELoader, input: vae_name, file: ace_1.5_vae.safetensors, folder: vae, source: {repo: Comfy-Org/ace_step_1.5_ComfyUI_files, path: split_files/vae/ace_1.5_vae.safetensors, bytes: 337431732}}

@@ -1,0 +1,17 @@
+{
+  "1": {"class_type": "UnetLoaderGGUF", "inputs": {"unet_name": "Qwen-Image-Edit-2509-Q4_K_M.gguf"}},
+  "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors", "type": "qwen_image", "device": "default"}},
+  "3": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_vae.safetensors"}},
+  "4": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": "Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors", "strength_model": 1.0}},
+  "5": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["4", 0], "shift": 3.0}},
+  "6": {"class_type": "CFGNorm", "inputs": {"model": ["5", 0], "strength": 1.0}},
+  "11": {"class_type": "LoadImage", "inputs": {"image": ""}},
+  "12": {"class_type": "LoadImage", "inputs": {"image": ""}},
+  "13": {"class_type": "LoadImage", "inputs": {"image": ""}},
+  "20": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["2", 0], "vae": ["3", 0], "prompt": "", "image1": ["11", 0], "image2": ["12", 0], "image3": ["13", 0]}},
+  "21": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["2", 0], "vae": ["3", 0], "prompt": ""}},
+  "30": {"class_type": "EmptySD3LatentImage", "inputs": {"width": 1248, "height": 720, "batch_size": 1}},
+  "40": {"class_type": "KSampler", "inputs": {"model": ["6", 0], "positive": ["20", 0], "negative": ["21", 0], "latent_image": ["30", 0], "seed": 0, "steps": 4, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
+  "41": {"class_type": "VAEDecode", "inputs": {"samples": ["40", 0], "vae": ["3", 0]}},
+  "50": {"class_type": "SaveImage", "inputs": {"images": ["41", 0], "filename_prefix": "filmkit/kf"}}
+}

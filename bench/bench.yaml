@@ -1,0 +1,12 @@
+comfy_url: http://127.0.0.1:8188
+prompt: "hand-drawn 2D animation, clean ink outlines, flat colors. A ten-year-old girl with short black hair, yellow raincoat, red boots. A small cottage at the edge of a pine forest, overcast morning. She opens the front door and looks up at the sky. wide shot"
+motion: "She opens the front door and looks up at the sky, her coat moving in the wind. wide shot, static camera. hand-drawn 2D animation"
+negative: "photorealistic, 3d render, blurry, text, watermark, extra limbs"
+refs: [refs/hero_sheet.png]
+ceiling_minutes: 30
+configs:
+  - {name: kf-qwen-720p, kind: image, template: qwen_edit_2509_lightning, width: 1248, height: 720}
+  - {name: vid-14b-lightning-480p, kind: video, template: wan22_i2v_14b_lightning, width: 832, height: 480, seconds: 4, fps: 16, start_image: kf-qwen-720p}
+  - {name: vid-14b-lightning-360p, kind: video, template: wan22_i2v_14b_lightning, width: 640, height: 368, seconds: 4, fps: 16, start_image: kf-qwen-720p}
+  - {name: vid-5b-480p, kind: video, template: wan22_ti2v_5b, width: 832, height: 480, seconds: 4, fps: 24, start_image: kf-qwen-720p}
+  - {name: vid-5b-704p, kind: video, template: wan22_ti2v_5b, width: 1280, height: 704, seconds: 4, fps: 24, start_image: kf-qwen-720p}

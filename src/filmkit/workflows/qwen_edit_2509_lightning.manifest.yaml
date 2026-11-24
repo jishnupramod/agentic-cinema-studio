@@ -1,0 +1,18 @@
+kind: image
+title: Qwen Image Edit 2509 Lightning (images)
+workflow: qwen_edit_2509_lightning.json
+slots:
+  prompt: [["20", "prompt"]]
+  negative: [["21", "prompt"]]
+  seed: [["40", "seed"]]
+  width: [["30", "width"]]
+  height: [["30", "height"]]
+  filename_prefix: [["50", "filename_prefix"]]
+ref_nodes: ["11", "12", "13"]
+requires:
+  nodes: [UnetLoaderGGUF, TextEncodeQwenImageEditPlus, ModelSamplingAuraFlow, CFGNorm, EmptySD3LatentImage]
+  models:
+    - {node: UnetLoaderGGUF, input: unet_name, file: Qwen-Image-Edit-2509-Q4_K_M.gguf, folder: diffusion_models, source: {repo: QuantStack/Qwen-Image-Edit-2509-GGUF, path: Qwen-Image-Edit-2509-Q4_K_M.gguf, bytes: 13065746976}}
+    - {node: CLIPLoader, input: clip_name, file: qwen_2.5_vl_7b_fp8_scaled.safetensors, folder: text_encoders, source: {repo: Comfy-Org/Qwen-Image_ComfyUI, path: split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors, bytes: 9384670680}}
+    - {node: VAELoader, input: vae_name, file: qwen_image_vae.safetensors, folder: vae, source: {repo: Comfy-Org/Qwen-Image_ComfyUI, path: split_files/vae/qwen_image_vae.safetensors, bytes: 253806246}}
+    - {node: LoraLoaderModelOnly, input: lora_name, file: Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors, folder: loras, source: {repo: lightx2v/Qwen-Image-Lightning, path: Qwen-Image-Edit-2509/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors, bytes: 849608296}}

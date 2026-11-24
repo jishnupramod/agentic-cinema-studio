@@ -1,0 +1,7 @@
+comfy_url: http://127.0.0.1:8188
+prompt: "character design sheet on a plain white background: a ten-year-old girl with short black hair, yellow raincoat, red boots, full body, front view and side view, hand-drawn 2D animation, clean ink outlines, flat colors"
+motion: ""
+negative: "photorealistic, 3d render, blurry, text"
+refs: []
+configs:
+  - {name: hero_sheet, kind: image, template: qwen_edit_2509_lightning, width: 1024, height: 1024}

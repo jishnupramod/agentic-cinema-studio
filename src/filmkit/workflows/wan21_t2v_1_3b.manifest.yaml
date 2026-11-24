@@ -1,0 +1,20 @@
+kind: video
+title: Wan 2.1 text-to-video 1.3B (video)
+workflow: wan21_t2v_1_3b.json
+slots:
+  prompt: [["5", "text"]]
+  negative: [["6", "text"]]
+  seed: [["8", "seed"]]
+  width: [["7", "width"]]
+  height: [["7", "height"]]
+  frames: [["7", "length"]]
+  fps: [["10", "fps"]]
+  filename_prefix: [["11", "filename_prefix"]]
+ref_nodes: []
+frames: {multiple: 4, offset: 1, max: 81}
+requires:
+  nodes: [UNETLoader, CLIPLoader, VAELoader, ModelSamplingSD3, EmptyHunyuanLatentVideo, CreateVideo, SaveVideo]
+  models:
+    - {node: UNETLoader, input: unet_name, file: wan2.1_t2v_1.3B_fp16.safetensors, folder: diffusion_models, source: {repo: Comfy-Org/Wan_2.1_ComfyUI_repackaged, path: split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors, bytes: 2838303560}}
+    - {node: CLIPLoader, input: clip_name, file: umt5_xxl_fp8_e4m3fn_scaled.safetensors, folder: text_encoders, source: {repo: Comfy-Org/Wan_2.1_ComfyUI_repackaged, path: split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors, bytes: 6735906897}}
+    - {node: VAELoader, input: vae_name, file: wan_2.1_vae.safetensors, folder: vae, source: {repo: Comfy-Org/Wan_2.1_ComfyUI_repackaged, path: split_files/vae/wan_2.1_vae.safetensors, bytes: 253815318}}

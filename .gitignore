@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+bench/out/
+/films/
+/stories/
+shots.yaml.lock
+.DS_Store
+.superpowers/
+src/studio/static/
+web/node_modules/
+.studio/
+web/*.tsbuildinfo
+dist/
+
+# internal: planning docs and bench notes stay local
+docs/superpowers/
+bench/NOTES.md
+bench/*report*.md

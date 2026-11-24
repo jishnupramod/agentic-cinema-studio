@@ -1,0 +1,25 @@
+kind: video          # end-frame variant of wan22_i2v_14b_lightning (WanFirstLastFrameToVideo) — native fps: 16 — set film.yaml fps: 16 when using this template
+title: Wan 2.2 first-last-frame 14B Lightning (video)
+workflow: wan22_flf_14b_lightning.json
+slots:
+  prompt: [["10", "text"]]
+  negative: [["11", "text"]]
+  seed: [["40", "noise_seed"]]
+  width: [["21", "width"], ["23", "width"], ["30", "width"]]
+  height: [["21", "height"], ["23", "height"], ["30", "height"]]
+  frames: [["30", "length"]]
+  fps: [["50", "fps"]]
+  start_image: [["20", "image"]]
+  end_image: [["22", "image"]]
+  filename_prefix: [["51", "filename_prefix"]]
+ref_nodes: []
+frames: {multiple: 4, offset: 1, max: 81}
+requires:
+  nodes: [UnetLoaderGGUF, WanFirstLastFrameToVideo, KSamplerAdvanced, ImageScale, CreateVideo, SaveVideo]
+  models:
+    - {node: UnetLoaderGGUF, input: unet_name, file: Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf, folder: diffusion_models, source: {repo: QuantStack/Wan2.2-I2V-A14B-GGUF, path: HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf, bytes: 9651728896}}
+    - {node: UnetLoaderGGUF, input: unet_name, file: Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf, folder: diffusion_models, source: {repo: QuantStack/Wan2.2-I2V-A14B-GGUF, path: LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf, bytes: 9651728896}}
+    - {node: LoraLoaderModelOnly, input: lora_name, file: wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors, folder: loras, source: {repo: Comfy-Org/Wan_2.2_ComfyUI_Repackaged, path: split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors, bytes: 1226977424}}
+    - {node: LoraLoaderModelOnly, input: lora_name, file: wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors, folder: loras, source: {repo: Comfy-Org/Wan_2.2_ComfyUI_Repackaged, path: split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors, bytes: 1226977424}}
+    - {node: CLIPLoader, input: clip_name, file: umt5_xxl_fp8_e4m3fn_scaled.safetensors, folder: text_encoders, source: {repo: Comfy-Org/Wan_2.1_ComfyUI_repackaged, path: split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors, bytes: 6735906897}}
+    - {node: VAELoader, input: vae_name, file: wan_2.1_vae.safetensors, folder: vae, source: {repo: Comfy-Org/Wan_2.1_ComfyUI_repackaged, path: split_files/vae/wan_2.1_vae.safetensors, bytes: 253815318}}

@@ -1,0 +1,19 @@
+kind: image
+title: Qwen Image Edit 2511 Lightning + 2x upscale (images)
+workflow: qwen_edit_2511_lightning_2x.json
+slots:
+  prompt: [["20", "prompt"]]
+  negative: [["21", "prompt"]]
+  seed: [["40", "seed"]]
+  width: [["30", "width"]]
+  height: [["30", "height"]]
+  filename_prefix: [["50", "filename_prefix"]]
+ref_nodes: ["11", "12", "13"]
+requires:
+  nodes: [UnetLoaderGGUF, TextEncodeQwenImageEditPlus, ModelSamplingAuraFlow, CFGNorm, EmptySD3LatentImage, FluxKontextMultiReferenceLatentMethod, UpscaleModelLoader, ImageUpscaleWithModel]
+  models:
+    - {node: UnetLoaderGGUF, input: unet_name, file: qwen-image-edit-2511-Q4_K_M.gguf, folder: diffusion_models, source: {repo: unsloth/Qwen-Image-Edit-2511-GGUF, path: qwen-image-edit-2511-Q4_K_M.gguf, bytes: 13244758624}}
+    - {node: CLIPLoader, input: clip_name, file: qwen_2.5_vl_7b_fp8_scaled.safetensors, folder: text_encoders, source: {repo: Comfy-Org/Qwen-Image_ComfyUI, path: split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors, bytes: 9384670680}}
+    - {node: VAELoader, input: vae_name, file: qwen_image_vae.safetensors, folder: vae, source: {repo: Comfy-Org/Qwen-Image_ComfyUI, path: split_files/vae/qwen_image_vae.safetensors, bytes: 253806246}}
+    - {node: LoraLoaderModelOnly, input: lora_name, file: Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors, folder: loras, source: {repo: lightx2v/Qwen-Image-Edit-2511-Lightning, path: Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors, bytes: 849608296}}
+    - {node: UpscaleModelLoader, input: model_name, file: RealESRGAN_x2.pth, folder: upscale_models, source: {repo: ai-forever/Real-ESRGAN, path: RealESRGAN_x2.pth, bytes: 67061725}}

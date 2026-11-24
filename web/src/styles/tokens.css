@@ -1,0 +1,25 @@
+:root {
+  --paper: #EEEEE8;
+  --sheet: #F7F7F2;
+  --ink: #1A1A1A;
+  --mute: #5A5A54;
+  --pencil: #2F5FA7;
+  --red: #C7362B;
+  --ok: #2E7D4F;
+
+  --font-ui: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Literata", Georgia, serif;
+  --font-note: "Caveat", "Bradley Hand", cursive;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --border: 2px solid var(--ink);
+  --shadow: 3px 3px 0 var(--ink);
+  --shadow-primary: 3px 3px 0 var(--pencil);
+  --shadow-need: 3px 3px 0 var(--red);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+}

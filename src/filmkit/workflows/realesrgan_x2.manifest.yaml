@@ -1,0 +1,10 @@
+kind: image
+title: RealESRGAN x2 upscale (publish thumbnails)
+workflow: realesrgan_x2.json
+slots:
+  filename_prefix: [["4", "filename_prefix"]]
+ref_nodes: ["1"]
+requires:
+  nodes: [LoadImage, UpscaleModelLoader, ImageUpscaleWithModel, SaveImage]
+  models:
+    - {node: UpscaleModelLoader, input: model_name, file: RealESRGAN_x2.pth, folder: upscale_models, source: {repo: ai-forever/Real-ESRGAN, path: RealESRGAN_x2.pth, bytes: 67061725}}
