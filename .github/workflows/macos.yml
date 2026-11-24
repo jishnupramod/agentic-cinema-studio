@@ -1,0 +1,23 @@
+name: macOS tests
+
+# Run by hand while the repository is private: macOS minutes bill at 10x there.
+# When it goes public (free minutes), also run on pull requests to main and on v* tags.
+on:
+  workflow_dispatch:
+
+jobs:
+  python:
+    runs-on: macos-14
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install
+        run: uv sync
+      - name: Test
+        run: uv run pytest -q

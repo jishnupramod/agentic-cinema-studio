@@ -1,0 +1,38 @@
+"""The CI rules from the public-repo design: cheap Linux runs on every push, macOS by hand only while the repo is
+private, and a tag-triggered release that refuses a tag that doesn't match the package version."""
+from pathlib import Path
+
+import yaml
+
+WF = Path(__file__).resolve().parent.parent / ".github" / "workflows"
+
+
+def load(name):
+    doc = yaml.safe_load((WF / name).read_text())
+    return doc, doc.get("on", doc.get(True))     # YAML 1.1 reads a bare `on:` key as True
+
+
+def test_ci_runs_on_every_push_and_pr_on_linux():
+    doc, on = load("ci.yml")
+    assert "push" in on and "pull_request" in on
+    assert {job["runs-on"] for job in doc["jobs"].values()} == {"ubuntu-latest"}
+    steps = " ".join(s.get("run", "") for job in doc["jobs"].values() for s in job["steps"])
+    assert "uv run pytest" in steps and "npm --prefix web test" in steps and "npm --prefix web run build" in steps
+
+
+def test_macos_suite_is_manual_only_while_private():
+    doc, on = load("macos.yml")
+    assert list(on) == ["workflow_dispatch"]
+    assert doc["jobs"]["python"]["runs-on"].startswith("macos-")
+
+
+def test_release_checks_the_tag_and_attaches_the_wheel():
+    doc, on = load("release.yml")
+    assert on == {"push": {"tags": ["v*"]}}
+    job = doc["jobs"]["release"]
+    assert job["permissions"] == {"contents": "write"}
+    runs = [s.get("run", "") for s in job["steps"]]
+    check = next(i for i, r in enumerate(runs) if "GITHUB_REF_NAME" in r and "pyproject.toml" in r)
+    build = next(i for i, r in enumerate(runs) if "scripts/build_release.sh" in r)
+    publish = next(i for i, r in enumerate(runs) if "gh release create" in r)
+    assert check < build < publish and "dist/*.whl" in runs[publish]
