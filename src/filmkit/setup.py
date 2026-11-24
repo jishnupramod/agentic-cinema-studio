@@ -90,7 +90,10 @@ def missing_files(files: list[ModelFile], models_dir: Path) -> list[ModelFile]:
 
 
 def free_space(path: Path) -> int:
-    """Free bytes on the disk holding `path` (tests replace this; they never read the real disk)."""
+    """Free bytes on the disk holding `path`. A simulated setup writes only tiny placeholder files, so it never
+    depends on the real disk (tests replace this function too)."""
+    if _fake():
+        return 10 ** 13
     return shutil.disk_usage(path).free
 
 

@@ -33,3 +33,12 @@ def test_ci_variables_never_reach_the_clis():
 def test_setup_never_reads_the_real_disk(tmp_path):
     from filmkit import setup
     assert setup.free_space(tmp_path) >= 10 ** 13      # the conftest's stand-in: plenty, whatever this disk has
+
+
+def test_simulated_setup_never_reads_the_real_disk(tmp_path, monkeypatch):
+    """The studio runs setup in a child process the conftest can't patch; ACS_FAKE_SETUP reaches it."""
+    from tests.conftest import _REAL
+    real = _REAL["free_space"]
+    monkeypatch.setattr("shutil.disk_usage", lambda p: (_ for _ in ()).throw(AssertionError("read the real disk")))
+    monkeypatch.setenv("ACS_FAKE_SETUP", "1")
+    assert real(tmp_path) >= 10 ** 13

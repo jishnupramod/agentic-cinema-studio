@@ -164,4 +164,5 @@ def _disk_has_room(monkeypatch):
     """Setup checks free space before downloading; no test depends on how full the real disk is. Tests of the
     low-space path pass their own `disk_free`."""
     from filmkit import setup
+    _REAL.setdefault("free_space", setup.free_space)
     monkeypatch.setattr(setup, "free_space", lambda path: 10 ** 13)
