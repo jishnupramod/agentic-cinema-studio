@@ -1,5 +1,17 @@
 # Studio
 
+![The storyboard: every beat's picture and line, approved](images/studio-storyboard.jpg)
+
+*The storyboard. Each beat shows its picture and line; you approve, reroll or edit it in place.*
+
+![The Render tab: preview and final video, each with Show in Finder](images/studio-render.jpg)
+
+*Render. A quick preview for timing, then the full-quality video; Show in Finder opens the file's folder.*
+
+![The Publish tab: the YouTube title, description, tags and thumbnails](images/studio-publish.jpg)
+
+*Publish. The YouTube kit: title, description, tags and thumbnails, each ready to copy.*
+
 `acs` is a local web app for reviewing and picking: every keyframe, video,
 dialogue take, reference sheet, voice audition, sound cue and preview of a
 film or story can be watched or heard in place, approved with a click or a

@@ -10,7 +10,13 @@ and approve in a studio that opens in your browser.
 [![AI in film making: a one-minute story made with Agentic Cinema Studio](docs/images/thumbnail.jpg)](YOUTUBE_URL_PENDING)
 
 *A one-minute story made with Agentic Cinema Studio. The pictures, narration, music, sound and captions were all
-made on a Mac.* See the studio in [Studio](docs/studio.md).
+made on a Mac.*
+
+<p>
+  <a href="docs/studio.md"><img src="docs/images/studio-storyboard.jpg" width="32%" alt="The studio's storyboard: every beat's picture and line, approved"></a>
+  <a href="docs/studio.md"><img src="docs/images/studio-render.jpg" width="32%" alt="The Render tab: preview and final video, each with Show in Finder"></a>
+  <a href="docs/studio.md"><img src="docs/images/studio-publish.jpg" width="32%" alt="The Publish tab: the YouTube title, description, tags and thumbnails"></a>
+</p>
 
 ## What you need
 

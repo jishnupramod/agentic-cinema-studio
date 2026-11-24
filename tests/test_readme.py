@@ -59,3 +59,20 @@ def test_no_internal_language():
     for page in [README, *DOCS.glob("*.md")]:
         text = page.read_text()
         assert not re.search(r"acceptance run|\bslice \d|docs/superpowers|/Users/", text), page.name
+
+
+SHOTS = ["studio-storyboard.jpg", "studio-render.jpg", "studio-publish.jpg"]
+
+
+def test_screenshots_are_shown_and_small():
+    readme, studio = README.read_text(), (DOCS / "studio.md").read_text()
+    for name in SHOTS:
+        assert f"docs/images/{name}" in readme and f"images/{name}" in studio, name
+    for image in (DOCS / "images").iterdir():
+        assert image.stat().st_size <= 300 * 1024, image.name
+
+
+def test_images_are_referenced_with_alt_text():
+    for page in [README, *DOCS.glob("*.md")]:
+        for alt in re.findall(r'<img [^>]*?alt="([^"]*)"', page.read_text()) + re.findall(r"!\[([^\]]*)\]", page.read_text()):
+            assert alt.strip(), page.name
