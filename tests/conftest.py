@@ -16,8 +16,11 @@ def pytest_configure(config):
     variables are cleared before any test module is collected."""
     for var in [v for v in os.environ if v.startswith(("ACS_", "FILMKIT_", "STORYKIT_"))]:
         os.environ.pop(var, None)
-    for var in ("FORCE_COLOR", "CLICOLOR_FORCE", "TTY_COMPATIBLE", "TTY_INTERACTIVE"):
+    # GITHUB_ACTIONS and PY_COLORS make Typer force a terminal (ANSI help) on CI.
+    for var in ("FORCE_COLOR", "CLICOLOR_FORCE", "TTY_COMPATIBLE", "TTY_INTERACTIVE", "GITHUB_ACTIONS", "PY_COLORS"):
         os.environ.pop(var, None)
+    # Wide enough that rich never folds a long temp path mid-name (where it folds depends on the path's length).
+    os.environ["COLUMNS"] = "400"
     # Before collection and module-scoped fixtures, so not even those see the real home; each test then gets a
     # fresh one of its own (_home_in_tmp).
     os.environ["HOME"] = tempfile.mkdtemp(prefix="acs-test-home-")
@@ -154,3 +157,11 @@ def _home_in_tmp(tmp_path_factory, monkeypatch):
     the machine's real Comfy Desktop, runtimes or caches. A test that needs a home of its own sets HOME itself;
     a read-only lookup that needs the real one (uv's Python installs) passes REAL_HOME explicitly."""
     monkeypatch.setenv("HOME", str(tmp_path_factory.mktemp("home")))
+
+
+@pytest.fixture(autouse=True)
+def _disk_has_room(monkeypatch):
+    """Setup checks free space before downloading; no test depends on how full the real disk is. Tests of the
+    low-space path pass their own `disk_free`."""
+    from filmkit import setup
+    monkeypatch.setattr(setup, "free_space", lambda path: 10 ** 13)

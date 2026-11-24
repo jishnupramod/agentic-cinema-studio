@@ -7,6 +7,7 @@ from PIL import Image
 from storykit.models import Beat, Card, CardTheme, Line
 from storykit.render.captions import LIMITS, Cue, draw_caption, split_cues, timeline_cues, to_srt
 from storykit.timeline import PlacedBeat, PlacedLine, Timeline
+from .conftest import assert_golden
 
 THEME = CardTheme()
 TEXT = "In 1452, a twenty-year-old sultan began building a fortress on the Bosphorus."
@@ -74,7 +75,7 @@ def test_draw_caption_box_and_golden(aspect, size, frac):
     assert abs(bottom - frac * size[1]) <= 2
     assert max(y for _, y in changed) < size[1]
     key = ("cap", aspect)
-    assert hashlib.sha256(f.tobytes()).hexdigest() == GOLDEN[key]
+    assert_golden(hashlib.sha256(f.tobytes()).hexdigest(), GOLDEN[key])
 
 
 def test_limits():

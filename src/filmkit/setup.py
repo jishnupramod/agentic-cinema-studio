@@ -89,6 +89,11 @@ def missing_files(files: list[ModelFile], models_dir: Path) -> list[ModelFile]:
     return [f for f in files if not (Path(models_dir) / f.folder / f.file).is_file()]
 
 
+def free_space(path: Path) -> int:
+    """Free bytes on the disk holding `path` (tests replace this; they never read the real disk)."""
+    return shutil.disk_usage(path).free
+
+
 def _hf_download(repo: str, path: str, staging: Path) -> Path:
     from huggingface_hub import hf_hub_download
     return Path(hf_hub_download(repo_id=repo, filename=path, local_dir=staging))
@@ -145,7 +150,7 @@ def download_models(templates: list[str], models_dir: Path, template_dirs: list[
     need = sum(f.bytes for f in files)
     try:
         models_dir.mkdir(parents=True, exist_ok=True)
-        free = (disk_free or (lambda d: shutil.disk_usage(d).free))(models_dir)
+        free = (disk_free or free_space)(models_dir)
     except OSError as e:
         raise SetupError(f"can't write to {models_dir}: {e}") from e
     if free < need + 2 * GIB:

@@ -21,3 +21,15 @@ def test_home_is_a_temp_folder():
 
     from tests.conftest import REAL_HOME
     assert REAL_HOME and Path.home() != Path(REAL_HOME) and os.path.expanduser("~") != REAL_HOME
+
+
+def test_ci_variables_never_reach_the_clis():
+    import os
+    assert "GITHUB_ACTIONS" not in os.environ and "PY_COLORS" not in os.environ
+    from rich.console import Console
+    assert Console().width >= 200
+
+
+def test_setup_never_reads_the_real_disk(tmp_path):
+    from filmkit import setup
+    assert setup.free_space(tmp_path) >= 10 ** 13      # the conftest's stand-in: plenty, whatever this disk has

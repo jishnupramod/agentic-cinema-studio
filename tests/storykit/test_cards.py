@@ -10,6 +10,7 @@ from storykit.render import cards
 from storykit.render.cards import (SETTLED_S, Anim, Layer, apply_vignette, build_chapter, build_term, build_title,
                                    card_background, compose, layer_state, CardInfo, card_info)
 from storykit.render.text import load_font, wrap
+from .conftest import assert_golden
 
 THEME = CardTheme()
 SIZES = {"16x9": (1920, 1080), "9x16": (1080, 1920)}
@@ -51,7 +52,7 @@ def test_overlay_draws_and_fades():
     # band is top-left: nothing above 8 % of the height, nothing below the band
     assert full.getpixel((100, int(1080 * 0.08) - 3)) == (90, 100, 110)
     assert full.getpixel((100, int(1080 * 0.30))) == (90, 100, 110)
-    assert sha(full) == OVERLAY_GOLDEN[("overlay", "16x9")]
+    assert_golden(sha(full), OVERLAY_GOLDEN[("overlay", "16x9")])
 
 
 def test_overlay_portrait_golden():
@@ -59,7 +60,7 @@ def test_overlay_portrait_golden():
     cards.draw_overlay(f, THEME, "1452 — Rumeli Hisarı", 1.0)
     assert f.getpixel((100, int(1920 * 0.12) - 3)) == (90, 100, 110)
     assert f.getpixel((100, int(1920 * 0.30))) == (90, 100, 110)
-    assert sha(f) == OVERLAY_GOLDEN[("overlay", "9x16")]
+    assert_golden(sha(f), OVERLAY_GOLDEN[("overlay", "9x16")])
 
 
 def test_load_font_families_weights_and_cache():
@@ -373,7 +374,7 @@ def test_card_still_size_mode_and_golden(kind, name):
     img = make(kind, SIZES[name])
     assert img.size == SIZES[name] and img.mode == "RGB"
     assert sha(img) == sha(make(kind, SIZES[name]))  # deterministic
-    assert sha(img) == GOLDEN[(kind, name)]
+    assert_golden(sha(img), GOLDEN[(kind, name)])
 
 
 def _b(i, kind, ctype=None):

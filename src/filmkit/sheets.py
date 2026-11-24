@@ -427,9 +427,10 @@ def _approve(project: Project, subject: Subject, take_id: str) -> Approval:
     except OSError:
         tmp.unlink(missing_ok=True)
         raise
-    for old in refs.iterdir():     # an older sheet of another type; compared case-insensitively (APFS)
+    for old in refs.iterdir():     # an older sheet of another type or case. By identity, not name: on a
+        # case-insensitive disk 00_sheet.PNG *is* the new 00_sheet.png; on a case-sensitive one it's a stale copy
         if (old.stem.lower() == "00_sheet" and old.suffix.lower() in IMAGE_EXTS
-                and old.name.lower() != dest.name.lower()):
+                and not old.samefile(dest)):
             old.unlink()
     atomic_write_text(sheets_dir(project, subject) / "approved.json",
                       SheetApproval(take_id=take_id, approved=_now()).model_dump_json(indent=2))
