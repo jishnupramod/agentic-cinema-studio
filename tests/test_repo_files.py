@@ -32,3 +32,9 @@ def test_contributor_files_exist():
 def test_no_internal_spec_paths_in_shipped_code():
     hits = [p for p in (ROOT / "src").rglob("*.py") if "docs/superpowers" in p.read_text()]
     assert hits == []
+
+
+def test_third_party_lists_every_setup_install_and_source():
+    text = (ROOT / "THIRD_PARTY.md").read_text()
+    for needle in ("Comfy-Org/Wan_2.1_ComfyUI_repackaged", "FFmpeg", "astral-sh/uv"):
+        assert needle in text, needle

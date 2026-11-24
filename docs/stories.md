@@ -26,7 +26,7 @@ captions are unchanged.
   Lightning LoRA and the RealESRGAN x2 upscaler). Pictures are drawn at
   1024×576 and doubled to 2048×1152 by the upscaler. If the upscaler will
   not load, set `images.template: qwen_edit_2511_lightning` in `story.yaml`.
-- **The voice runtime** installed (see "Voices"); VoiceStudio only if you choose a VoiceStudio engine.
+- **The voice runtime** installed (see [Voices](voices-and-sound.md#voices)); VoiceStudio only if you choose a VoiceStudio engine.
 - **The `claude` CLI installed and logged in.** ACS uses it as its
   drafting and checking brain: it researches and writes topic-mode scripts,
   breaks a script into pictures, drafts voice descriptions and looks at each
@@ -75,7 +75,7 @@ acs story make -p stories/fall
   `acs story music` / `acs story sound`. The old takes stay in `beats.prev-<time>/` (and `storyboard.prev.yaml`,
   `sound.prev.yaml`, `music.prev.yaml`). `acs story board --fresh` redraws everything.
 - A re-storyboard that was interrupted (the Mac slept, the process was killed) is finished by the next
-  `acs story board`; until then `acs story status` says "an interrupted re-storyboard — run ACS board to
+  `acs story board`; until then `acs story status` says "an interrupted re-storyboard — run acs story board to
   finish it" (the studio: "… run Storyboard to finish it").
 
 `make --preview` renders a half-size, 15 fps version quickly (missing images
@@ -484,14 +484,14 @@ them again in Resolve if you want them.
 
 New stories speak with `qwen3` (Apache-2.0), which is fine for a video you
 will monetise. A story on OmniVoice (CC-BY-NC) or another unchecked
-VoiceStudio engine gets a licence line in `acs story report` and at the top of
+VoiceStudio engine gets a licence line in the story's report (`export/report.md`) and at the top of
 the publish kit's notes, and a banner on the studio's Cast tab. To move it
 to Qwen3, run `acs story revoice -p DIR` or press "Re-voice with Qwen3". See
-"Voices" and "Licence flags, and switching engines".
+[Voices](voices-and-sound.md#voices) and [Licence flags, and switching engines](voices-and-sound.md#licence-flags-and-switching-engines).
 
 ## Trying it offline
 
-The same switches as ACS work here, so the whole chain runs without
+The same switches as films work here, so the whole chain runs without
 ComfyUI, a voice engine or `claude`:
 
 ```

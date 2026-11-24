@@ -36,3 +36,9 @@ def test_release_checks_the_tag_and_attaches_the_wheel():
     build = next(i for i, r in enumerate(runs) if "scripts/build_release.sh" in r)
     publish = next(i for i, r in enumerate(runs) if "gh release create" in r)
     assert check < build < publish and "dist/*.whl" in runs[publish]
+
+
+def test_python_suite_has_room_on_hosted_runners():
+    """The full suite takes about an hour on a 2-core hosted runner; the limit must leave headroom."""
+    assert load("ci.yml")[0]["jobs"]["python"]["timeout-minutes"] >= 120
+    assert load("macos.yml")[0]["jobs"]["python"]["timeout-minutes"] >= 120

@@ -58,7 +58,7 @@ def test_films_are_labelled_experimental():
 def test_no_internal_language():
     for page in [README, *DOCS.glob("*.md")]:
         text = page.read_text()
-        assert not re.search(r"acceptance run|\bslice \d|docs/superpowers|/Users/", text), page.name
+        assert not re.search(r"acceptance run|\bslice \d|docs/superpowers|bench/NOTES|/Users/", text), page.name
 
 
 SHOTS = ["studio-storyboard.jpg", "studio-render.jpg", "studio-publish.jpg"]
@@ -76,3 +76,25 @@ def test_images_are_referenced_with_alt_text():
     for page in [README, *DOCS.glob("*.md")]:
         for alt in re.findall(r'<img [^>]*?alt="([^"]*)"', page.read_text()) + re.findall(r"!\[([^\]]*)\]", page.read_text()):
             assert alt.strip(), page.name
+
+
+def test_quoted_section_names_are_on_the_same_page():
+    """After the split, `see "Voices"` must name a heading on this page; a section on another page is a link."""
+    for page in DOCS.glob("*.md"):
+        text = page.read_text()
+        heads = {h.strip() for h in re.findall(r"^#+ (.+)$", text, re.M)}
+        for name in re.findall(r'see "([^"]+)"', text):
+            for part in re.split(r'" and "', name):
+                assert any(h.startswith(part) for h in heads), f'{page.name}: see "{part}"'
+
+
+def test_guides_only_name_commands_that_exist():
+    gone = ["acs story report", "run ACS board"]
+    for page in [README, *DOCS.glob("*.md")]:
+        text = " ".join(page.read_text().split())
+        for phrase in gone:
+            assert phrase not in text, f"{page.name}: {phrase}"
+
+
+def test_reference_has_no_dangling_promise():
+    assert "Everything below" not in (DOCS / "reference.md").read_text()

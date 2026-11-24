@@ -129,8 +129,8 @@ A shot's dialogue (written as `SPEAKER: line`) is saved to `shots.yaml`'s
 `dialogue` field, never into a generation prompt — it only shows up later as
 a text note on that clip in the exported FCPXML, so an editor can see the
 line in Resolve without it ever influencing what the keyframe/video models
-generate. To have the line actually spoken, see "Voices" and "Dialogue with
-VoiceStudio", below.
+generate. To have the line actually spoken, see [Voices](voices-and-sound.md#voices) and [Dialogue with
+VoiceStudio](voices-and-sound.md#dialogue-with-voicestudio), below.
 
 ### Quota
 
@@ -278,7 +278,7 @@ from the old keyframe.
 
 Editing a shot (or the style, a character or a location it uses) does not
 change its status or approvals. The approved takes are marked stale instead
-(see "Editing in the studio"); `acs film status` shows the stale count in the
+(see [Editing in the studio](studio.md#editing-in-the-studio)); `acs film status` shows the stale count in the
 stage's detail, and `preview` and `export` warn about each stale approval and
 still use it.
 
@@ -448,7 +448,7 @@ in Resolve.
 ### Approving a restructured take
 
 A revision may shorten a shot's duration, or set `end_frame: hold` to fight
-pose drift (see "Holding a pose", above). Approving a take made from such a
+pose drift (see [Holding a pose](troubleshooting.md#holding-a-pose--animating-between-two-keyframes)). Approving a take made from such a
 revision updates the shot's `duration`/`end_frame` in `shots.yaml` to match.
 **Re-approving an older take afterwards does not restore the shot's earlier
 duration or clear a set `end_frame`** — edit `shots.yaml` by hand if you want

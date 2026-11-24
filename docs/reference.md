@@ -12,5 +12,3 @@
 
 Add `--help` to any of them to see its options. The older `filmkit`,
 `storykit` and `studio` commands still work.
-
-Everything below is the full reference.

@@ -238,7 +238,7 @@ clip before approving it.
 **non-commercial licence** (CC-BY-NC) — fine for drafts, temp tracks and
 anything you won't sell. Any other VoiceStudio engine is flagged as unknown:
 check its licence before you monetise. The flag shows in `doctor`, in the
-acs story report, first in the publish kit's notes and on the studio's Cast
+story or film report, first in the publish kit's notes and on the studio's Cast
 tab. To change engine, set `audio.engine` in `film.yaml` (per character,
 `voice.yaml`'s own `engine` field overrides it) or run `acs film voices
 revoice` (see "Voices"). ACS doesn't ship, install or license any
@@ -289,7 +289,7 @@ ACS_FAKE_VOICE=1 acs film dialogue -p films/my-film
 
 ## Sound: ambience and effects
 
-acs film can add ambience (a bed under a run of shots) and spot effects (a door,
+Films can add ambience (a bed under a run of shots) and spot effects (a door,
 footsteps, paper) to a film. They are made by Stable Audio 3 Small SFX, the
 same runtime ACS uses, which is under the Stability AI Community
 Licence. Run `acs setup stable-audio` once (or use Setup in the studio) and accept the licence on Hugging Face.
@@ -381,8 +381,8 @@ stale or mistimed are left out and listed.
 at its prepared level, not ducked, and puts them in the Resolve timeline:
 dialogue on lane −1, ambience on lane −2, effects on lane −3, all with the
 `effects` audio role, so you can duck in Resolve. `acs film status` prints one
-sound line under the table, and ends with a `next:` line (see "Running the
-pipeline" under Studio).
+sound line under the table, and ends with a `next:` line (see [Running the
+pipeline](studio.md#running-the-pipeline) in the Studio guide).
 
 For a dry run with no models:
 
@@ -391,4 +391,4 @@ ACS_FAKE_SOUND=1 ACS_FAKE_BRAIN=1 ACS_FAKE_VOICE=1 acs film sound plan -p films/
 ```
 
 There is no video-to-audio model here. The ones tried voice mouth movements
-instead of making sound; see `bench/NOTES.md`.
+instead of making sound.

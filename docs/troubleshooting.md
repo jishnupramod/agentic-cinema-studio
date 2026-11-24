@@ -21,7 +21,7 @@ Start with `acs doctor`: it checks everything ACS needs and says how to fix what
   last frames can each hide artifacts the others don't show.
 - **Spend your retakes on keyframes, not videos.** `--takes N` on
   `acs film keyframes` is cheap (about a minute per extra take); a video
-  retake costs the full generation time above. Iterate on the still first.
+  retake costs the full generation time (see [How long film clips take](films.md#how-long-film-clips-take)). Iterate on the still first.
 - **A `previous_shot`-chained shot inherits whatever is in the previous
   clip's last frame** — including any mistakes in it — since that frame
   becomes its starting image.
