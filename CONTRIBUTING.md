@@ -15,6 +15,10 @@ scripts/build_web.sh         # builds the Studio into src/studio/static
 uv run acs                   # runs your checkout
 ```
 
+To work on the Studio with live reload, run `uv run acs --no-open`, then `npm --prefix web run dev`, and open
+`http://localhost:5173/api/health?key=<the key acs printed>` once (it's proxied, so it sets the cookie). Then use the
+app at `http://localhost:5173/`. See `web/README.md`.
+
 ## Running tests
 
 ```
