@@ -38,3 +38,20 @@ def test_third_party_lists_every_setup_install_and_source():
     text = (ROOT / "THIRD_PARTY.md").read_text()
     for needle in ("Comfy-Org/Wan_2.1_ComfyUI_repackaged", "FFmpeg", "astral-sh/uv"):
         assert needle in text, needle
+
+
+def test_third_party_names_the_landing_page_fonts():
+    text = (ROOT / "THIRD_PARTY.md").read_text()
+    for font in ("Big Shoulders Display", "Instrument Sans", "Caveat"):
+        assert font in text
+    assert "site/assets/fonts/LICENSE.md" in text
+
+
+def test_site_readme_covers_media_preview_deploy_and_the_switch():
+    text = (ROOT / "site" / "README.md").read_text()
+    for needle in ("make-media.sh", "npm test", "npm run dev", "npm run deploy", "sourceUrl", "install.sh"):
+        assert needle in text
+
+
+def test_contributing_points_at_the_landing_page():
+    assert "site/README.md" in (ROOT / "CONTRIBUTING.md").read_text()
