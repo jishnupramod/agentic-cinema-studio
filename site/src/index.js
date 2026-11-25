@@ -43,11 +43,22 @@ function slice(body, start, end) {
   );
 }
 
+/** The file's size: its Content-Length, or else the build's media/sizes.json (the assets may stream without one). */
+async function sizeOf(request, asset, env) {
+  const length = asset.headers.get("content-length");
+  if (length !== null && /^\d+$/.test(length)) return Number(length);
+  const list = await env.ASSETS.fetch(new Request(new URL("/media/sizes.json", request.url)));
+  if (!list.ok) return null;
+  const size = (await list.json())[decodeURIComponent(new URL(request.url).pathname.split("/").pop())];
+  return Number.isInteger(size) ? size : null;
+}
+
 export default {
   async fetch(request, env) {
     const asset = await env.ASSETS.fetch(request);
-    const size = Number(asset.headers.get("content-length"));
-    if (asset.status !== 200 || !Number.isFinite(size) || !asset.headers.has("content-length")) return asset;
+    if (asset.status !== 200) return asset;
+    const size = await sizeOf(request, asset, env);
+    if (size === null) return asset;
 
     const headers = new Headers(asset.headers);
     headers.set("Accept-Ranges", "bytes");
@@ -67,6 +78,10 @@ export default {
       asset.body?.cancel();
       return new Response(null, { status: 206, headers });
     }
-    return new Response(slice(asset.body, range.start, range.end), { status: 206, headers });
+    let body = slice(asset.body, range.start, range.end);
+    // On Cloudflare a streamed body is sent chunked, without Content-Length, unless it's a FixedLengthStream; Safari
+    // wants the length on a 206. (Node, where the tests run, has no FixedLengthStream and doesn't need one.)
+    if (typeof FixedLengthStream === "function") body = body.pipeThrough(new FixedLengthStream(range.end - range.start + 1));
+    return new Response(body, { status: 206, headers });
   },
 };

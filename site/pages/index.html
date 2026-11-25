@@ -1,8 +1,129 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8" /><title>{{name}}</title></head>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{name}}: your script, on the big screen</title>
+  <meta name="description" content="{{name}} turns a script into a narrated video on your own Mac, with your Claude Code as the director. Pictures, voice, music and sound are made by local models on your Mac." />
+  <meta name="theme-color" content="#140e12" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="{{siteUrl}}/" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{siteUrl}}/" />
+  <meta property="og:title" content="{{name}}: your script, on the big screen" />
+  <meta property="og:description" content="Turn a script into a narrated video on your own Mac, with your Claude Code in the director's chair." />
+  <meta property="og:image" content="{{siteUrl}}/assets/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="/assets/main.js" defer></script>
+</head>
 <body>
-  {{^sourceUrl}}<p>GitHub (soon)</p>{{/sourceUrl}}
-  {{#sourceUrl}}<pre>curl -fsSL https://acs.slickagent.ai/install.sh | sh</pre>{{/sourceUrl}}
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top wrap">
+    <a class="brand" href="/">AGENTIC CINEMA STUDIO</a>
+    <nav aria-label="Sections">
+      <ul class="hand">
+        <li><a href="#now-showing">Now showing</a></li>
+        <li><a href="#how">How it's made</a></li>
+        {{#guidesUrl}}<li><a href="{{guidesUrl}}">Guides</a></li>{{/guidesUrl}}
+        {{^sourceUrl}}<li class="gh">GitHub <small>(soon)</small></li>{{/sourceUrl}}
+        {{#sourceUrl}}<li class="gh"><a href="{{sourceUrl}}">GitHub</a></li>{{/sourceUrl}}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="marquee wrap" aria-labelledby="title">
+      <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1 id="title">Your script.<br />On the big screen.</h1>
+      <p class="lede">{{name}} turns a script into a narrated video on your own Mac, with your Claude Code in the director's chair.</p>
+    </section>
+
+    <section class="showing wrap" id="now-showing" aria-label="Now showing">
+      <div class="screen">
+        <video controls playsinline preload="metadata" poster="/media/poster.jpg" src="/media/story.mp4" aria-describedby="caption">
+          <track kind="captions" srclang="en" label="English" src="/media/story.vtt" default />
+        </video>
+      </div>
+      <p class="caption" id="caption">Now showing: <i>AI in film making</i>, a one-minute story. The pictures, narration, music, sound and captions were all made on a Mac.</p>
+      {{#youtubeUrl}}<p class="caption"><a href="{{youtubeUrl}}">Also on YouTube</a></p>{{/youtubeUrl}}
+    </section>
+
+    <section class="credits wrap" id="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title">How it's made</h2>
+      <dl>
+        <div><dt>Written by</dt><dd>You<span>Paste or write a script. A few paragraphs is enough.</span></dd></div>
+        <div><dt>Directed by</dt><dd>Your Claude Code<span>It plans the beats, checks every picture and asks for retakes.</span></dd></div>
+        <div><dt>Pictures, voice, music and sound</dt><dd>On your Mac<span>Made by local models on your Mac, and saved there.</span></dd></div>
+        <div><dt>Final cut approved by</dt><dd>You<span>In a studio that opens in your browser.</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="lobby wrap" aria-labelledby="lobby-title">
+      <h2 id="lobby-title" class="section-title">Behind the scenes</h2>
+      <div class="posters">
+        <figure class="poster">
+          <a href="/assets/img/studio-storyboard.jpg"><img src="/assets/img/studio-storyboard.jpg" width="1440" height="900" loading="lazy" alt="The studio's storyboard: every beat of the story with its picture, its line and an approved mark" /></a>
+          <figcaption><b>The storyboard.</b> Every line of your script becomes a beat with its own picture.</figcaption>
+        </figure>
+        <figure class="poster">
+          <a href="/assets/img/studio-render.jpg"><img src="/assets/img/studio-render.jpg" width="1440" height="900" loading="lazy" alt="The Render tab: a quick preview and the final video, side by side" /></a>
+          <figcaption><b>Render.</b> A quick preview first, then the final video.</figcaption>
+        </figure>
+        <figure class="poster">
+          <a href="/assets/img/studio-publish.jpg"><img src="/assets/img/studio-publish.jpg" width="1440" height="900" loading="lazy" alt="The Publish tab: a YouTube title, description, tags and thumbnails, drafted for the story" /></a>
+          <figcaption><b>Publish.</b> The YouTube title, description, chapters and thumbnails, drafted for you.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="needs wrap" aria-labelledby="needs-title">
+      <h2 id="needs-title" class="section-title">What you need</h2>
+      <ul>
+        <li><b>An Apple Silicon Mac</b>32 GB of memory recommended</li>
+        <li><b>Claude Code</b>installed and logged in</li>
+        <li><b>Comfy Desktop</b>it makes the pictures</li>
+        <li><b>About 50 GB free</b>for the story models</li>
+      </ul>
+    </section>
+
+    <section class="get wrap" id="get" aria-label="Get it">
+      {{^sourceUrl}}
+      <p class="hand soon">Coming soon to GitHub</p>
+      <p>Free and open source.</p>
+      <p class="ask">Questions? Write to <a href="mailto:{{contactEmail}}">{{contactEmail}}</a>.</p>
+      {{/sourceUrl}}
+      {{#sourceUrl}}
+      <h2 class="section-title">Install</h2>
+      <p>Paste this into Terminal:</p>
+      <div class="install">
+        <code>curl -fsSL https://acs.slickagent.ai/install.sh | sh</code>
+        <button type="button" data-copy="curl -fsSL https://acs.slickagent.ai/install.sh | sh" hidden>Copy</button>
+      </div>
+      <p>It installs uv if you don't have it, then adds the <code>acs</code> command. Run <code>acs</code> and the studio opens in your browser.</p>
+      <p class="ask">Free and open source. Start with <a href="{{sourceUrl}}/blob/main/docs/getting-started.md">Getting started</a>, or write to <a href="mailto:{{contactEmail}}">{{contactEmail}}</a>.</p>
+      {{/sourceUrl}}
+    </section>
+  </main>
+
+  <div class="seats" aria-hidden="true"></div>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p class="hand foot-links">
+        {{^sourceUrl}}<span class="gh">GitHub (soon)</span>{{/sourceUrl}}
+        {{#sourceUrl}}<a class="gh" href="{{sourceUrl}}">GitHub</a>{{/sourceUrl}}
+        {{#guidesUrl}}<a href="{{guidesUrl}}">Guides</a>{{/guidesUrl}}
+        <a href="mailto:{{contactEmail}}">{{contactEmail}}</a>
+        <a href="https://slickagent.ai">slickagent.ai</a>
+      </p>
+      <p class="legal">© <span id="year">2026</span> SlickAgent. Apache-2.0. No cookies, no analytics.</p>
+    </div>
+  </footer>
 </body>
 </html>

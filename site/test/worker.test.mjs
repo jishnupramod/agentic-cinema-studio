@@ -7,16 +7,19 @@ const SIZE = 1000;
 const BODY = Uint8Array.from({ length: SIZE }, (_, i) => i % 256);
 
 /** A stand-in for the static assets: the whole file, in chunks, as Cloudflare answered in the live test. */
-function assets({ status = 200, headers = {} } = {}) {
+function assets({ status = 200, headers = {}, length = true } = {}) {
   return {
-    fetch: async () => {
+    fetch: async (request) => {
+      if (new URL(request.url).pathname === "/media/sizes.json") {
+        return new Response(JSON.stringify({ "story.mp4": SIZE }), { headers: { "content-type": "application/json" } });
+      }
       const chunks = [BODY.subarray(0, 333), BODY.subarray(333, 777), BODY.subarray(777)];
       const body = new ReadableStream({
         start(c) { chunks.forEach((x) => c.enqueue(x)); c.close(); },
       });
       return new Response(body, {
         status,
-        headers: { "content-length": String(SIZE), "content-type": "video/mp4", ...headers },
+        headers: { ...(length ? { "content-length": String(SIZE) } : {}), "content-type": "video/mp4", ...headers },
       });
     },
   };
@@ -101,4 +104,17 @@ test("HEAD with a range has the headers and no body", async () => {
   assert.equal(r.status, 206);
   assert.equal(r.headers.get("content-length"), "2");
   assert.equal(r.body, null);
+});
+
+test("when the assets leave out Content-Length, the size comes from media/sizes.json", async () => {
+  const r = await worker.fetch(req({ Range: "bytes=0-1" }), { ASSETS: assets({ length: false }) });
+  assert.equal(r.status, 206);
+  assert.equal(r.headers.get("content-range"), "bytes 0-1/1000");
+  assert.deepEqual(await bytes(r), [0, 1]);
+});
+
+test("a file the size list doesn't know is served whole", async () => {
+  const r = await worker.fetch(new Request("https://acs.slickagent.ai/media/other.mp4", { headers: { Range: "bytes=0-1" } }),
+    { ASSETS: assets({ length: false }) });
+  assert.equal(r.status, 200);
 });

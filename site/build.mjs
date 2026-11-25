@@ -4,7 +4,7 @@
 //   {{key}}               the brand value
 //   {{#key}}…{{/key}}     kept only when the key is set (not null, not "")
 //   {{^key}}…{{/key}}     kept only when it isn't
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -53,6 +53,9 @@ export async function build({ brand, outDir, mediaDir, repoRoot }) {
 
   mkdirSync(join(outDir, "media"));
   for (const f of MEDIA) cpSync(join(mediaDir, f), join(outDir, "media", f));
+  // The range Worker needs each file's size, and the static assets don't always send Content-Length.
+  const sizes = Object.fromEntries(MEDIA.map((f) => [f, statSync(join(mediaDir, f)).size]));
+  writeFileSync(join(outDir, "media", "sizes.json"), JSON.stringify(sizes));
 
   if (isSet(brand.sourceUrl)) cpSync(join(repoRoot, "scripts", "install.sh"), join(outDir, "install.sh"));
 }

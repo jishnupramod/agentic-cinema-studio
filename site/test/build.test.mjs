@@ -44,6 +44,7 @@ test("the curl line on the page is the README's", async () => {
 test("media is copied, and missing media stops the build with the command to run", async () => {
   const out = await buildWith({});
   for (const f of ["story.mp4", "story.vtt", "poster.jpg"]) assert.ok(existsSync(join(out, "media", f)), f);
+  assert.deepEqual(JSON.parse(readFileSync(join(out, "media", "sizes.json"), "utf8")), { "story.mp4": 16, "story.vtt": 7, "poster.jpg": 4 });
   await assert.rejects(buildWith({}, { media: false }), (e) => e instanceof MissingMedia && /make-media\.sh/.test(e.message));
 });
 

@@ -12,6 +12,8 @@ routes = [{ pattern = "acs.slickagent.ai", custom_domain = true }]
 # Renders pages/ with brand.json into dist/ before every deploy and `wrangler dev`.
 [build]
 command = "node build.mjs"
+# wrangler dev rebuilds when any of these change.
+watch_dir = ["src", "pages", "assets"]
 
 [assets]
 directory = "./dist"
