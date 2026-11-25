@@ -151,16 +151,36 @@ def test_retry_cap_limits_every_shot_to_its_first_take(make_project):
     assert len(p.list_takes("s01_sh02", "video")) == 1
 
 
+class _PipelineClock:
+    """The pipeline's `time` module with a monotonic clock that only moves when a take says so."""
+
+    def __init__(self):
+        self.now = 1000.0
+
+    def monotonic(self):
+        return self.now
+
+    def __getattr__(self, name):
+        return getattr(time, name)
+
+
 class SlowVideo(FakeBackend):
-    """Reports a real, small, non-zero elapsed_s per generated video take, to exercise the
-    run-wide retry-time cap deterministically without needing realistic render times."""
+    """Each video take costs exactly 0.3 s on the pipeline's clock, so the run-wide retry-time cap is exercised
+    deterministically (wall time on a slow CI runner never decides it)."""
+
+    def __init__(self, clock):
+        super().__init__()
+        self.clock = clock
 
     def generate_video(self, job):
-        time.sleep(0.3)
+        self.clock.now += 0.3
         return super().generate_video(job)
 
 
-def test_retry_seconds_accumulates_across_shots_and_trips_the_cap(make_project):
+def test_retry_seconds_accumulates_across_shots_and_trips_the_cap(make_project, monkeypatch):
+    from filmkit import pipeline
+    clock = _PipelineClock()
+    monkeypatch.setattr(pipeline, "time", clock)
     root = make_project()
     _set_brain(root, max_retry_minutes=0.5 / 60, video_takes=5)
     p = Project.load(root)
@@ -168,7 +188,7 @@ def test_retry_seconds_accumulates_across_shots_and_trips_the_cap(make_project):
     approve(p, "s01_sh01", "k001")
     approve(p, "s01_sh02", "k001")
 
-    b = SlowVideo()
+    b = SlowVideo(clock)
     brain = FakeBrain(reviews={"s01_sh01/video": [_blocker(1)], "s01_sh02/video": [_blocker(1), _blocker(1)]})
     result = direct_videos(p, b, brain, shot_ids=["s01_sh01", "s01_sh02"], seed=1, log=quiet)
 

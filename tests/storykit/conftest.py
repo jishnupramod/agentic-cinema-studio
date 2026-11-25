@@ -75,3 +75,14 @@ def voiced(boarded2):
             run("approve", "voice", cid, "a001", "-p", str(d))
     run("voice", "-p", str(d))
     return d
+
+
+def assert_golden(actual: str, expected: str) -> None:
+    """Exact-pixel goldens were rendered on macOS; other platforms' Pillow builds rasterise text slightly
+    differently. Everything before this line still runs everywhere; only the hash comparison is macOS-only."""
+    import sys
+
+    import pytest
+    if sys.platform != "darwin":
+        pytest.skip("pixel goldens are recorded on macOS")
+    assert actual == expected

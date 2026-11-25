@@ -500,3 +500,12 @@ def test_corrupt_candidate_is_marked_failed_and_the_round_goes_on(make_project):
     recs = sh.draw_round(p, be, TOM, info=be.template_info("fake_image"), count=2, seeds=iter([1, 2]), log=QUIET)
     assert [(r.outcome, r.file) for r in recs] == [("failed", None), ("ok", "s002.png")]
     assert recs[0].error.startswith("unreadable image: ")
+
+
+def test_approve_removes_a_dangling_old_sheet_link(make_project, tmp_path):
+    p = _drawn(make_project)
+    refs = p.root / "bible/characters/tom/refs"
+    refs.mkdir(exist_ok=True)
+    (refs / "00_sheet.jpg").symlink_to(tmp_path / "gone.jpg")      # points nowhere
+    sh.approve_sheet(p, "tom", "s002")
+    assert sorted(f.name for f in refs.iterdir() if f.name.startswith("00_sheet")) == ["00_sheet.png"]

@@ -1,7 +1,7 @@
 """`acs story board` end to end: a first storyboard, a fresh one, or — when the script changed — a re-storyboard that
 keeps what the edit didn't touch: unchanged chapters are regrouped without the brain, changed ones are re-drafted
 with their previous beats, takes carry over by content, music and sound are remapped, and the result is committed
-through a repeatable journal (docs/superpowers/specs/2026-10-07-storykit-reboard-carryover-design.md)."""
+through a repeatable journal."""
 from __future__ import annotations
 
 import os

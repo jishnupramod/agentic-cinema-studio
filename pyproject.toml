@@ -1,9 +1,30 @@
 [project]
 name = "agentic-cinema-studio"
 version = "0.1.0"
-description = "Harness for making films with AI video models"
+description = "Make narrated story videos on your Mac, with Claude Code as the director"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Jishnu Pramod"}]
+keywords = ["video", "storytelling", "comfyui", "claude-code", "text-to-speech", "ai-video"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: MacOS X",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Video",
+]
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2.7", "PyYAML>=6", "httpx>=0.27", "typer>=0.12", "rich>=13", "Pillow>=10", "fastapi>=0.115", "uvicorn[standard]>=0.30", "watchfiles>=0.21", "huggingface_hub>=2.1"]
+
+[project.urls]
+Homepage = "https://acs.slickagent.ai"
+Repository = "https://github.com/jishnupramod/agentic-cinema-studio"
+Issues = "https://github.com/jishnupramod/agentic-cinema-studio/issues"
 
 [project.scripts]
 acs = "acs.cli:app"

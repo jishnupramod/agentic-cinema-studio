@@ -1,0 +1,20 @@
+name: Feature idea
+description: Something you'd like ACS to do.
+labels: [idea]
+body:
+  - type: textarea
+    id: making
+    attributes:
+      label: What are you trying to make?
+    validations:
+      required: true
+  - type: textarea
+    id: blocker
+    attributes:
+      label: What gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
