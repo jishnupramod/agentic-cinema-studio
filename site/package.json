@@ -1,0 +1,16 @@
+{
+  "name": "acs-site",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "acs.slickagent.ai: the Agentic Cinema Studio page. Static files on Cloudflare.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "wrangler": "^4.151.1"
+  }
+}
