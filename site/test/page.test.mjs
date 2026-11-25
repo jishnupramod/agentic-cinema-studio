@@ -44,7 +44,8 @@ for (const [label, out] of [["before go-public", before], ["after go-public", af
 
   test(`${label}: the page says only true things about ACS`, () => {
     const text = visible(page(out)).toLowerCase();
-    for (const banned of ["any agent", "upload", "windows", "intel", "nothing leaves"]) {
+    // "chapters": the Publish kit includes them only when a story has enough, and the screenshot shows one without.
+    for (const banned of ["any agent", "upload", "windows", "intel", "nothing leaves", "chapters"]) {
       assert.ok(!text.includes(banned), `says "${banned}"`);
     }
     for (const needed of [

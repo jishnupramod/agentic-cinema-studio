@@ -53,6 +53,14 @@ async function sizeOf(request, asset, env) {
   return Number.isInteger(size) ? size : null;
 }
 
+/**
+ * On Cloudflare a streamed body is sent chunked, without Content-Length, unless it's a FixedLengthStream, and Safari
+ * wants the length. (Node, where the tests run, has no FixedLengthStream and keeps the header as set.)
+ */
+function fixedLength(body, length) {
+  return typeof FixedLengthStream === "function" ? body.pipeThrough(new FixedLengthStream(length)) : body;
+}
+
 export default {
   async fetch(request, env) {
     const asset = await env.ASSETS.fetch(request);
@@ -65,7 +73,14 @@ export default {
     const range = parseRange(request.headers.get("Range"), size);
     const head = request.method === "HEAD";
 
-    if (range === null) return new Response(head ? null : asset.body, { status: 200, headers });
+    if (range === null) {
+      headers.set("Content-Length", String(size));
+      if (head) {
+        asset.body?.cancel();
+        return new Response(null, { status: 200, headers });
+      }
+      return new Response(fixedLength(asset.body, size), { status: 200, headers });
+    }
     if (range === "unsatisfiable") {
       asset.body?.cancel();
       headers.set("Content-Range", `bytes */${size}`);
@@ -78,10 +93,6 @@ export default {
       asset.body?.cancel();
       return new Response(null, { status: 206, headers });
     }
-    let body = slice(asset.body, range.start, range.end);
-    // On Cloudflare a streamed body is sent chunked, without Content-Length, unless it's a FixedLengthStream; Safari
-    // wants the length on a 206. (Node, where the tests run, has no FixedLengthStream and doesn't need one.)
-    if (typeof FixedLengthStream === "function") body = body.pipeThrough(new FixedLengthStream(range.end - range.start + 1));
-    return new Response(body, { status: 206, headers });
+    return new Response(fixedLength(slice(asset.body, range.start, range.end), range.end - range.start + 1), { status: 206, headers });
   },
 };

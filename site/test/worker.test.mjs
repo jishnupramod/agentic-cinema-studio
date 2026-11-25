@@ -118,3 +118,13 @@ test("a file the size list doesn't know is served whole", async () => {
     { ASSETS: assets({ length: false }) });
   assert.equal(r.status, 200);
 });
+
+test("without a range, the whole file still says how long it is, even when the assets don't", async () => {
+  for (const method of ["GET", "HEAD"]) {
+    const r = await worker.fetch(req({}, method), { ASSETS: assets({ length: false }) });
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get("content-length"), "1000", method);
+    if (method === "GET") assert.equal((await bytes(r)).length, SIZE);
+    else assert.equal(r.body, null);
+  }
+});
