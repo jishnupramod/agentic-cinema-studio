@@ -60,3 +60,10 @@ test("robots and sitemap point at the site", async () => {
   assert.match(readFileSync(join(out, "robots.txt"), "utf8"), /Sitemap: https:\/\/acs\.slickagent\.ai\/sitemap\.xml/);
   assert.match(readFileSync(join(out, "sitemap.xml"), "utf8"), /<loc>https:\/\/acs\.slickagent\.ai\/<\/loc>/);
 });
+
+test("the page is served only at its own address, not at a workers.dev one or per-version previews", () => {
+  const toml = readFileSync(join(REPO, "site", "wrangler.toml"), "utf8");
+  assert.match(toml, /^workers_dev = false$/m);
+  assert.match(toml, /^preview_urls = false$/m);
+  assert.match(toml, /pattern = "acs\.slickagent\.ai", custom_domain = true/);
+});
