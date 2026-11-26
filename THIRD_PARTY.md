@@ -11,6 +11,7 @@ when you run Setup, downloads or installs more. Each keeps its own licence, list
 | Oswald (story card font) | SIL Open Font License 1.1 | [googlefonts/OswaldFont](https://github.com/googlefonts/OswaldFont) — text in `src/storykit/fonts/OFL-Oswald.txt` |
 | Source Serif 4 (story card font) | SIL Open Font License 1.1 | [adobe-fonts/source-serif](https://github.com/adobe-fonts/source-serif) — text in `src/storykit/fonts/OFL-SourceSerif4.txt` |
 | Bricolage Grotesque, Literata, Caveat (Studio fonts) | SIL Open Font License 1.1 | [Fontsource](https://fontsource.org) |
+| Big Shoulders Display, Instrument Sans, Caveat (landing page fonts) | SIL Open Font License 1.1 | [Fontsource](https://fontsource.org) — text in `site/assets/fonts/LICENSE.md` |
 | React, React DOM, React Router (Studio) | MIT | [react.dev](https://react.dev), [reactrouter.com](https://reactrouter.com) |
 
 The Python packages ACS depends on (FastAPI, Pydantic, Typer, Pillow and others in `pyproject.toml`) are installed

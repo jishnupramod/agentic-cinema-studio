@@ -1,0 +1,28 @@
+name = "acs-site"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+# No preview URLs: every version would get a public address of its own.
+preview_urls = false
+
+# The page at acs.slickagent.ai. Needs the slickagent.ai zone in the same Cloudflare account as the deploying login;
+# the account comes from that login, so none is written here.
+routes = [{ pattern = "acs.slickagent.ai", custom_domain = true }]
+
+# Renders pages/ with brand.json into dist/ before every deploy and `wrangler dev`.
+[build]
+command = "node build.mjs"
+# wrangler dev rebuilds when any of these change.
+watch_dir = ["src", "pages", "assets"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+# Only the video goes through the Worker, which answers the byte-range requests Safari needs to play it.
+run_worker_first = ["/media/*"]
+
+# No request logs: the page promises no analytics.
+[observability]
+enabled = false
