@@ -37,3 +37,18 @@ jobs:
         run: npm --prefix web test
       - name: Build
         run: npm --prefix web run build
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install
+        run: npm --prefix site ci
+      - name: Test
+        run: npm --prefix site test

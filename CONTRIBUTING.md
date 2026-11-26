@@ -19,6 +19,9 @@ To work on the Studio with live reload, run `uv run acs --no-open`, then `npm --
 `http://localhost:5173/api/health?key=<the key acs printed>` once (it's proxied, so it sets the cookie). Then use the
 app at `http://localhost:5173/`. See `web/README.md`.
 
+The landing page at acs.slickagent.ai lives in `site/`, with its own tests (`npm --prefix site test`); see
+`site/README.md`.
+
 ## Running tests
 
 ```

@@ -42,3 +42,11 @@ def test_python_suite_has_room_on_hosted_runners():
     """The full suite takes about an hour on a 2-core hosted runner; the limit must leave headroom."""
     assert load("ci.yml")[0]["jobs"]["python"]["timeout-minutes"] >= 120
     assert load("macos.yml")[0]["jobs"]["python"]["timeout-minutes"] >= 120
+
+
+def test_ci_tests_the_landing_page():
+    doc, _ = load("ci.yml")
+    site = doc["jobs"]["site"]
+    runs = " ".join(s.get("run", "") for s in site["steps"])
+    assert site["runs-on"] == "ubuntu-latest"
+    assert "npm --prefix site ci" in runs and "npm --prefix site test" in runs

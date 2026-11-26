@@ -18,3 +18,10 @@ dist/
 docs/superpowers/
 bench/NOTES.md
 bench/*report*.md
+
+# The landing page: build output, the video (made by site/make-media.sh), tooling
+site/dist/
+site/media/
+site/node_modules/
+site/.wrangler/
+site/.dev.vars
