@@ -1,7 +1,8 @@
 name = "acs-site"
 main = "src/index.js"
 compatibility_date = "2026-06-01"
-workers_dev = true
+# Served only at acs.slickagent.ai: no workers.dev address (it would carry the Cloudflare account's name).
+workers_dev = false
 # No preview URLs: every version would get a public address of its own.
 preview_urls = false
 
