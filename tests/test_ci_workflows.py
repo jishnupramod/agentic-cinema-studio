@@ -20,9 +20,13 @@ def test_ci_runs_on_every_push_and_pr_on_linux():
     assert "uv run pytest" in steps and "npm --prefix web test" in steps and "npm --prefix web run build" in steps
 
 
-def test_macos_suite_is_manual_only_while_private():
+def test_macos_suite_runs_on_pull_requests_and_release_tags():
+    """The repository is public, so macOS minutes are free: the Mac suite (the platform ACS runs on) checks every
+    pull request to main and every release tag, and can still be run by hand."""
     doc, on = load("macos.yml")
-    assert list(on) == ["workflow_dispatch"]
+    assert on["pull_request"] == {"branches": ["main"]}
+    assert on["push"] == {"tags": ["v*"]}
+    assert "workflow_dispatch" in on
     assert doc["jobs"]["python"]["runs-on"].startswith("macos-")
 
 
