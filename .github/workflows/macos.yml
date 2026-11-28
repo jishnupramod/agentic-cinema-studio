@@ -11,7 +11,7 @@ on:
 
 jobs:
   python:
-    runs-on: macos-14
+    runs-on: macos-latest   # GitHub's current Apple Silicon image; pinned images get retired (macos-14 was)
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
