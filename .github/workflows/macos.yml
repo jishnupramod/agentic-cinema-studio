@@ -1,8 +1,12 @@
 name: macOS tests
 
-# Run by hand while the repository is private: macOS minutes bill at 10x there.
-# When it goes public (free minutes), also run on pull requests to main and on v* tags.
+# The Mac is the platform ACS runs on, and a public repository's macOS minutes are free: every pull request to main
+# and every release tag runs the suite here too. It can still be run by hand.
 on:
+  pull_request:
+    branches: [main]
+  push:
+    tags: ["v*"]
   workflow_dispatch:
 
 jobs:
