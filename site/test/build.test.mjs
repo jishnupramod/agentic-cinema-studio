@@ -4,7 +4,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { render, MissingMedia } from "../build.mjs";
-import { buildWith, PUBLIC, REPO, CSP } from "./helpers.mjs";
+import { buildWith, PUBLIC, REPO, CSP, BRAND, standInMedia } from "./helpers.mjs";
+import { build } from "../build.mjs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 
 test("render fills keys and keeps blocks by whether the key is set", () => {
   const b = { name: "ACS", sourceUrl: null, youtubeUrl: "https://y" };
@@ -66,4 +69,16 @@ test("the page is served only at its own address, not at a workers.dev one or pe
   assert.match(toml, /^workers_dev = false$/m);
   assert.match(toml, /^preview_urls = false$/m);
   assert.match(toml, /pattern = "acs\.slickagent\.ai", custom_domain = true/);
+});
+
+test("the media fingerprint follows the media: same files, same address; a new cut, a new one", async () => {
+  const version = async (mediaDir) => {
+    const outDir = mkdtempSync(join(tmpdir(), "acs-site-dist-"));
+    await build({ brand: BRAND, outDir, mediaDir, repoRoot: REPO });
+    return readFileSync(join(outDir, "index.html"), "utf8").match(/story\.mp4\?v=([0-9a-f]{12})/)[1];
+  };
+  const a = standInMedia(), b = standInMedia();
+  assert.equal(await version(a), await version(b));
+  writeFileSync(join(b, "story.mp4"), Buffer.alloc(17));
+  assert.notEqual(await version(a), await version(b));
 });

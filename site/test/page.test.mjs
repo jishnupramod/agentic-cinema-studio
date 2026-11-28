@@ -62,11 +62,13 @@ test("the video plays only when asked, with captions and a poster", () => {
   const html = page(before);
   const video = html.match(/<video[^>]*>/g);
   assert.equal(video.length, 1);
-  for (const a of ["controls", "playsinline", 'preload="metadata"', 'poster="/media/poster.jpg"', 'src="/media/story.mp4"']) {
-    assert.ok(video[0].includes(a), a);
-  }
+  for (const a of ["controls", "playsinline", 'preload="metadata"']) assert.ok(video[0].includes(a), a);
   assert.doesNotMatch(video[0], /autoplay/);
-  assert.match(html, /<track kind="captions"[^>]*src="\/media\/story\.vtt"[^>]*default/);
+  // Each media address carries the media's fingerprint, so a new cut is never hidden behind a year-long browser cache.
+  const v = video[0].match(/src="\/media\/story\.mp4\?v=([0-9a-f]{12})"/)?.[1];
+  assert.ok(v, video[0]);
+  assert.ok(video[0].includes(`poster="/media/poster.jpg?v=${v}"`), video[0]);
+  assert.match(html, new RegExp(`<track kind="captions"[^>]*src="/media/story\\.vtt\\?v=${v}"[^>]*default`));
 });
 
 test("before go-public: GitHub is coming, and there's no install line or guides", () => {

@@ -5,6 +5,7 @@
 //   {{#key}}…{{/key}}     kept only when the key is set (not null, not "")
 //   {{^key}}…{{/key}}     kept only when it isn't
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -43,11 +44,17 @@ export async function build({ brand, outDir, mediaDir, repoRoot }) {
   const missing = MEDIA.filter((f) => !existsSync(join(mediaDir, f)));
   if (missing.length) throw new MissingMedia(missing, mediaDir);
 
+  // The media are cached for a year, so their addresses carry a fingerprint of the files (`?v=…`): a new cut gets a
+  // new address instead of hiding behind a visitor's cached copy of the old one.
+  const hash = createHash("sha256");
+  for (const f of MEDIA) hash.update(f).update(readFileSync(join(mediaDir, f)));
+  const pageKeys = { ...brand, mediaVersion: hash.digest("hex").slice(0, 12) };
+
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
 
   for (const name of readdirSync(join(HERE, "pages"))) {
-    writeFileSync(join(outDir, name), render(readFileSync(join(HERE, "pages", name), "utf8"), brand));
+    writeFileSync(join(outDir, name), render(readFileSync(join(HERE, "pages", name), "utf8"), pageKeys));
   }
   cpSync(join(HERE, "assets"), join(outDir, "assets"), { recursive: true });
 

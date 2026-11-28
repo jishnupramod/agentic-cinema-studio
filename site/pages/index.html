@@ -47,8 +47,8 @@
 
     <section class="showing wrap" id="now-showing" aria-label="Now showing">
       <div class="screen">
-        <video controls playsinline preload="metadata" poster="/media/poster.jpg" src="/media/story.mp4" aria-describedby="caption">
-          <track kind="captions" srclang="en" label="English" src="/media/story.vtt" default />
+        <video controls playsinline preload="metadata" poster="/media/poster.jpg?v={{mediaVersion}}" src="/media/story.mp4?v={{mediaVersion}}" aria-describedby="caption">
+          <track kind="captions" srclang="en" label="English" src="/media/story.vtt?v={{mediaVersion}}" default />
         </video>
       </div>
       <p class="caption" id="caption">Now showing: <i>AI in film making</i>, a one-minute story. The pictures, narration, music, sound and captions were all made on a Mac.</p>

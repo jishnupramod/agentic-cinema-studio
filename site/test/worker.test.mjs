@@ -128,3 +128,10 @@ test("without a range, the whole file still says how long it is, even when the a
     else assert.equal(r.body, null);
   }
 });
+
+test("a fingerprinted address is answered like the plain one", async () => {
+  const r = await worker.fetch(new Request("https://acs.slickagent.ai/media/story.mp4?v=0123456789ab", { headers: { Range: "bytes=0-1" } }),
+    { ASSETS: assets({ length: false }) });
+  assert.equal(r.status, 206);
+  assert.equal(r.headers.get("content-range"), "bytes 0-1/1000");
+});
