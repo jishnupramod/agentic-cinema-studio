@@ -29,7 +29,7 @@ def test_readme_is_a_front_page():
 
 def test_every_relative_link_resolves():
     for page in [README, *DOCS.glob("*.md")]:
-        for target in re.findall(r"\]\((?!https?://|#|mailto:|YOUTUBE_URL_PENDING)([^)#\s]+)", page.read_text()):
+        for target in re.findall(r"\]\((?!https?://|#|mailto:)([^)#\s]+)", page.read_text()):
             assert (page.parent / target).exists(), f"{page.name} -> {target}"
 
 

@@ -82,3 +82,12 @@ test("the media fingerprint follows the media: same files, same address; a new c
   writeFileSync(join(b, "story.mp4"), Buffer.alloc(17));
   assert.notEqual(await version(a), await version(b));
 });
+
+test("the README's video and the page's YouTube link are the same published video", async () => {
+  const readme = readFileSync(join(REPO, "README.md"), "utf8");
+  const linked = readme.match(/\(docs\/images\/thumbnail\.jpg\)\]\(([^)]+)\)/)?.[1];
+  assert.match(BRAND.youtubeUrl ?? "", /^https:\/\/youtu\.be\/[\w-]{11}$/);
+  assert.equal(linked, BRAND.youtubeUrl);
+  const html = readFileSync(join(await buildWith({}), "index.html"), "utf8");
+  assert.ok(html.includes(`<a href="${BRAND.youtubeUrl}">Also on YouTube</a>`));
+});

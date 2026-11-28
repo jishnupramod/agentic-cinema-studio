@@ -7,7 +7,7 @@ but they are experimental. Your own Claude Code is the director: it reads your
 script, plans the shots, checks each picture and asks for retakes. You review
 and approve in a studio that opens in your browser.
 
-[![AI in film making: a one-minute story made with Agentic Cinema Studio](docs/images/thumbnail.jpg)](YOUTUBE_URL_PENDING)
+[![AI in film making: a one-minute story made with Agentic Cinema Studio](docs/images/thumbnail.jpg)](https://youtu.be/gPmgTh4SNJE)
 
 *A one-minute story made with Agentic Cinema Studio. The pictures, narration, music, sound and captions were all
 made on a Mac.*
