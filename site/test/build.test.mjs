@@ -91,3 +91,11 @@ test("the README's video and the page's YouTube link are the same published vide
   const html = readFileSync(join(await buildWith({}), "index.html"), "utf8");
   assert.ok(html.includes(`<a href="${BRAND.youtubeUrl}">Also on YouTube</a>`));
 });
+
+test("the site is switched on for the public repo: the installer is served and GitHub is linked", async () => {
+  assert.equal(BRAND.sourceUrl, "https://github.com/jishnupramod/agentic-cinema-studio");
+  assert.equal(BRAND.guidesUrl, `${BRAND.sourceUrl}/tree/main/docs`);
+  const out = await buildWith({});
+  assert.deepEqual(readFileSync(join(out, "install.sh")), readFileSync(join(REPO, "scripts/install.sh")));
+  assert.doesNotMatch(readFileSync(join(out, "index.html"), "utf8"), /\(soon\)|Coming soon/);
+});
